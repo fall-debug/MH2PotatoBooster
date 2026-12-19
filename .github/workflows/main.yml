@@ -1,0 +1,32 @@
+name: Build MH2PotatoBooster ASI
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup MSVC (32-bit x86)
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: x86
+
+    - name: Compile ASI Plugin
+      run: |
+        cl.exe /LD /O2 /EHsc dllmain.cpp user32.lib /link /OUT:MH2PotatoBooster.asi
+
+    - name: Upload MH2PotatoBooster Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: MH2PotatoBooster-Release
+        path: |
+          MH2PotatoBooster.asi
+          MH2PotatoBooster.ini
+          
